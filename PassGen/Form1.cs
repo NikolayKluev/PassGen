@@ -6,11 +6,14 @@ namespace PassGen
         public Form1()
         {
             InitializeComponent();
-        }
-       
+            passLen.KeyDown += new KeyEventHandler(passLen_KeyDown);
+            this.AcceptButton = gen;
+        }      
+
 
         private void button1_Click(object sender, EventArgs e)
-        {   if (passLen.Text.Equals(""))
+        {
+            if (passLen.Text.Equals(""))
             {
                 passLen.Text = "8";
             }
@@ -18,19 +21,19 @@ namespace PassGen
             if (len < 8)
             {
                 len = 8;
-                passLen.Text = Convert.ToString(len);                
-               
+                passLen.Text = Convert.ToString(len);
+
             }
             else if (len > 30)
             {
                 len = 30;
-                passLen.Text = Convert.ToString(len);                
-            }            
+                passLen.Text = Convert.ToString(len);
+            }
             textBoxPassword.Text = getPassword(len);
-        }
+        }  
 
         public static string getPassword(int len)
-        {            
+        {
             char[] password = new char[len];
             int[] result = new int[password.Length];
             int[] random = new int[password.Length];
@@ -102,6 +105,14 @@ namespace PassGen
         private void Form1_Load(object sender, EventArgs e)
         {
 
+        }
+
+        private void passLen_KeyDown(object sender, KeyEventArgs e)
+        {            
+            if (e.KeyCode == Keys.Enter)
+            {
+                button1_Click(sender, e);
+            }
         }
     }
 }

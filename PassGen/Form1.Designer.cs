@@ -66,6 +66,7 @@
             passLen.Size = new Size(91, 23);
             passLen.TabIndex = 3;
             passLen.TextAlign = HorizontalAlignment.Center;
+            passLen.KeyDown += passLen_KeyDown;
             // 
             // label2
             // 
@@ -98,6 +99,7 @@
             Controls.Add(gen);
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "Form1";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "PassGen";
             Load += Form1_Load;
             ResumeLayout(false);
